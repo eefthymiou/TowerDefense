@@ -29,6 +29,8 @@ void Camera::update() {
 
     int width, height;
     glfwGetWindowSize(window, &width, &height);
+    int framebufferWidth, framebufferHeight;
+    glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
 
     // Reset mouse position for next frame
     glfwSetCursorPos(window, width / 2, height / 2);
@@ -122,7 +124,11 @@ void Camera::update() {
     }
 
     // Task 5.7: construct projection and view matrices
-    projectionMatrix = perspective(radians(FoV), 4.0f / 3.0f, 0.1f, 100.0f);
+    if (framebufferWidth > 0 && framebufferHeight > 0) {
+        float aspectRatio =
+            static_cast<float>(framebufferWidth) / framebufferHeight;
+        projectionMatrix = perspective(radians(FoV), aspectRatio, 0.1f, 100.0f);
+    }
     viewMatrix = lookAt(
         position,
         position + direction,

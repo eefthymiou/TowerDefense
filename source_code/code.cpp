@@ -74,9 +74,6 @@ struct Material {
 };
 
 
-// if you are using macOS please set this variable to true
-bool macos = false;
-
 // Global variables
 GLFWwindow* window;
 Camera* camera;
@@ -165,8 +162,7 @@ vector<package_ammo> ammo_packages;
 
 void renderHelpingWindow(){
     ImGui::Begin("Helper Window");                          // Create a window called "Hello, world!" and append into it.
-
-    ImGui::Text("This is some useful text.");               // Display some text (you can use a format strings too)
+              // Display some text (you can use a format strings too)
     ImGui::Text("Health tower 1: %d",health_tower1/100);
     ImGui::Text("Health tower 2: %d",health_tower2/100);
 
@@ -567,7 +563,7 @@ void check_game(){
         game = false;
         (*f_emitter).emitter_pos = vec3(2.0f,0.1f,2.0f);
     }
-    if (health_tower1 <= 8000 || health_tower2 <= 8000){
+    if (health_tower1 <= 10000 || health_tower2 <= 10000){
         // phase 1 -> two robots are alive
         robots[0]-> alive = true;
         robots[2]-> alive = true;
@@ -584,9 +580,9 @@ void check_game(){
 void lighting_pass(mat4 viewMatrix, mat4 projectionMatrix, float t, float dt){
     // Step 1: Binding a frame buffer
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    
-	if (macos) glViewport(0, 0, W_WIDTH * 2, W_HEIGHT * 2); // for macos
-    else glViewport(0, 0, W_WIDTH , W_HEIGHT );
+    int framebufferWidth, framebufferHeight;
+    glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
+    glViewport(0, 0, framebufferWidth, framebufferHeight);
 
 	// Step 2: Clearing color and depth info
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);

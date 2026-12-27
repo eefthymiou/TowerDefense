@@ -21,7 +21,7 @@ out vec4 vertex_position_lightspace1;
 
 
 void main() {
-    if (is_animation == 1){
+    if (is_animation == 1 && bone_id >= 0 && bone_id < 64){
         new_M = M * bone_matrices[bone_id];
     }
     else {

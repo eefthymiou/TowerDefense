@@ -271,6 +271,9 @@ void load_mesh( const char* file_name, GLuint* vao, int* point_count, my_mat4* b
     so my array is only one-dimensional
     */
     bone_ids = (int*)malloc( *point_count * sizeof( int ) );
+    for ( int i = 0; i < *point_count; i++ ) {
+      bone_ids[i] = -1;
+    }
 
     for ( int b_i = 0; b_i < *bone_count; b_i++ ) {
       const aiBone* bone = mesh->mBones[b_i];
